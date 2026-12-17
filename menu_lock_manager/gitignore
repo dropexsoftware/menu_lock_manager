@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Odoo runtime and generated files
+*.log
+*.pid
+*.lock
+.sessions/
+*.session
+.odoo/
+.filestore/
+filestore/
+attachments/
+
+# Local Odoo configuration and secrets
+odoo.conf
+*.conf
+.env
+.env.*
+!.env.example
+
+# Databases, backups, and exports
+*.dump
+*.sql
+*.sql.gz
+*.backup
+*.bak
+*.zip
+*.tar
+*.tar.gz
+
+# IDEs and editors
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Test and coverage artifacts
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+junit.xml
+
+# Build and packaging artifacts
+build/
+dist/
+*.egg-info/
+
+# Node / frontend dependencies and generated files
+node_modules/
+.npm/
