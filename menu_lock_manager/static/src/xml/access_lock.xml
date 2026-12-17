@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Security PIN modal dialog box template (Odoo standard modal markup) -->
+    <t t-name="accessLockPopup"
+       owl="1">
+        <div class="o_dialog">
+            <!-- Backdrop dimming the rest of the screen, like a standard Odoo dialog -->
+            <div class="modal-backdrop fade show"
+                 t-on-click="dismissDialog"></div>
+            <div role="dialog" class="modal d-block show"
+                 tabindex="-1"
+                 aria-labelledby="accessLockModalLabel"
+                 aria-modal="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <header class="modal-header">
+                            <h5 class="modal-title fw-semibold" id="accessLockModalLabel">Access Security PIN</h5>
+                            <button type="button" class="btn-close"
+                                    t-on-click="dismissDialog"
+                                    aria-label="Close"></button>
+                        </header>
+                        <main class="modal-body">
+                            <form class="access-lock-form">
+                                <div class="mb-3 position-relative">
+                                    <input type="password" class="form-control code-input"
+                                           id="secret_input" t-ref="secret_input"
+                                           placeholder="Enter Access Code"/>
+                                    <i class="fa fa-eye reveal_icon"
+                                       t-on-click="revealCode"
+                                       aria-label="Toggle password visibility"></i>
+                                </div>
+                                <div class="invalid_code_alert d-none" t-ref="access_warn">
+                                    <div class="alert alert-danger">
+                                        Password mismatch
+                                        <br/>
+                                        Please enter the correct access code.
+                                    </div>
+                                </div>
+                            </form>
+                        </main>
+                        <footer class="modal-footer">
+                            <button type="button" class="btn btn-secondary"
+                                    t-on-click="dismissDialog">Cancel</button>
+                            <button type="button" class="btn btn-primary"
+                                    t-on-click.prevent="validateAccess">Confirm</button>
+                        </footer>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--Inherited res.users view for adding fields for custom access control -->
+    <record id="user_access_form_view" model="ir.ui.view">
+        <field name="name">res.users.view.form.inherit.access.control</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <!-- New dedicated tab for Menu Access Control, placed after the Access Rights tab -->
+            <xpath expr="//page[@name='access_rights']" position="after">
+                <page name="menu_lock_tab" string="Menu Access Control">
+                    <group>
+                        <field name="lock_mode" widget="radio"/>
+                        <field name="entry_code"/>
+                        <field name="locked_models" widget="many2many_tags"/>
+                    </group>
+                    <!-- Fields of single lock for selected menus -->
+                    <group string="Single Access Code Menus"
+                           invisible="lock_mode != 'single_code'">
+                        <field name="locked_menu_items" widget="many2many_tags"/>
+                    </group>
+                    <!-- Fields of Multiple locks for selected menus -->
+                    <group string="Multi Access Code Menus"
+                           invisible="lock_mode != 'multi_code'">
+                        <field name="multi_lock_entries"
+                               string=" ">
+                            <list editable="bottom">
+                                <field name="user_ref" invisible="1"/>
+                                <field name="menu_item_id"/>
+                                <field name="access_code"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

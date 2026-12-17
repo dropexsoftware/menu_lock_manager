@@ -1,0 +1,39 @@
+/* Access lock popup - consistent with Odoo standard dialog styling */
+
+.code-input {
+    height: 2.5rem;
+    font-size: 1rem;
+}
+
+.col-form-label {
+    padding-top: calc(0.375rem + 1px);
+    padding-bottom: calc(0.375rem + 1px);
+    margin-bottom: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--o-foreground-color, #000);
+}
+
+.reveal_icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--o-muted-color, #6c757d);
+}
+
+.reveal_icon:hover {
+    color: var(--o-foreground-color, #000);
+}
+
+.invalid_code_alert {
+    /* Initially hidden via d-none class; shown by removing d-none in JS */
+}
+
+/* Keep the input nicely bounded inside the standard-sized modal dialog */
+.access-lock-form .mb-3 {
+    max-width: 380px;
+    width: 100%;
+}
